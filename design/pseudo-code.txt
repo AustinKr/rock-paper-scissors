@@ -1,0 +1,31 @@
+Rock Paper Scissors	- Web Console Game
+The user will say Rock, Paper, or Scissor, and if this beats the computer's guess, then the user won. If the computer beats the user, than the user lost. If both guesses are the same, then they will continue guessing until the round has been resolved. There are a total of 5 rounds played.
+
+Pseudo Code:
+
+Play round
+	Ask for user guess
+	Generate computer guess
+	IF user won
+		Add point to user score
+		Inform user he won
+	ELSE IF computer won
+		Add point to computer score
+		Inform user he lost
+	
+ENTRY
+	FOR 5 rounds
+		WHILE round is not resolved
+			Play round
+			IF resolved
+				BREAK WHILE
+	
+	
+	
+	
+	
+	
+			
+		
+			
+
