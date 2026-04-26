@@ -73,6 +73,8 @@ function playRound()
 
 function playGame()
 {
+    UserScore = 0;
+    ComputerScore = 0;
     for(let round = 0; round < ROUNDS_COUNT; round++)
     {
         // Try resolve
@@ -81,6 +83,8 @@ function playGame()
             // Resolve, or continue
             if(playRound())
                 break;
+            // Round resulted in a stalemate
+            alert("You both guessed the same, try again!");
         }
     }
 }
@@ -88,8 +92,11 @@ function playGame()
 // Entry
 while(true)
 {
+    // Reset
     playGame();
+    // Display result
     alert(`Your score: ${UserScore}\nComputer score: ${ComputerScore}`);
+    // Try stop
     if(prompt('Would you like to play again?', "'Yes', 'No'") === 'No')
         break;
 }
