@@ -6,27 +6,10 @@ const MAX_ITERATIONS = 10;
 let UserScore = 0;
 let ComputerScore = 0;
 
-// Gets user input, and returns a number between 0 and 2, or null if it failed
-function generateUserGuess()
+function displayResult(result)
 {
-    // Iterate with a limit as a safeguard
-    for(let i = 0; i < MAX_ITERATIONS; i++)
-    {
-        // Try parse input and return numerical value
-        switch(prompt("What's your input?", "'Rock', 'Paper', or 'Scissors'"))
-        {
-            case 'Rock':
-                return 0;
-            case 'Paper':
-                return 1;
-            case 'Scissors':
-                return 2;
-            default:
-                alert("You've entered and unexpected input, please guess again");
-        }
-    }
-    // Could not get an input
-    return null; 
+    let element = document.querySelector("#result-display");
+    element.textContent = result;
 }
 
 // Returns a random number between 0 and 2
@@ -34,7 +17,6 @@ function generateComputerGuess()
 {
     return Math.floor(Math.random() * GUESS_TYPE_COUNT);
 }
-
 // Determines whether userA has beaten userB based on the given code values
 function getWinner(userA, userB)
 {
@@ -44,59 +26,57 @@ function getWinner(userA, userB)
     let scissors = userA === 2 && userB == 1; // scissors beats paper
     return rock || paper || scissors;
 }
-
-// Returns whether the round is resolved (winner has been declared)
-function playRound()
+// Returns result of the round 
+function playRound(userGuess)
 {
-    // Get inputs
-    let userGuess = generateUserGuess();
     let computerGuess = generateComputerGuess();
     
     // Check whether round was a stalemate
     if(userGuess == computerGuess)
-        return false;
-    
+        return -1;
+
     // Compare to find the winner
     let result = getWinner(userGuess, computerGuess);
     if(result === true)
     {
         // The user has won
         UserScore++;
-        alert("You have won!");
-        return true;
+        return 1;
     }
     // The computer has won
     ComputerScore++;
-    alert("You have lost!");
-    return true;
+    return 0;
 }
 
-function playGame()
+function parseTextInput(text)
 {
-    UserScore = 0;
-    ComputerScore = 0;
-    for(let round = 0; round < ROUNDS_COUNT; round++)
+    switch(text)
     {
-        // Try resolve
-        while(true)
-        {
-            // Resolve, or continue
-            if(playRound())
-                break;
-            // Round resulted in a stalemate
-            alert("You both guessed the same, try again!");
-        }
+        case 'Rock':
+            return 0;
+        case 'Paper':
+            return 1;
+        case 'Scissors':
+            return 2;
     }
+
+    return -1;
 }
 
-// Entry
-while(true)
-{
-    // Reset
-    playGame();
-    // Display result
-    alert(`Your score: ${UserScore}\nComputer score: ${ComputerScore}`);
-    // Try stop
-    if(prompt('Would you like to play again?', "'Yes', 'No'") === 'No')
-        break;
-}
+// Entry point
+let container = document.querySelector(".buttons-container");
+container.addEventListener("click", (event) => {
+    let input = parseTextInput(event.target.textContent);
+    let result = playRound(input);
+    switch(result)
+    {
+        case 0:
+            displayResult("You have lost");
+            return;
+        case 1:
+            displayResult("You have won");
+            return;
+        default:
+            displayResult("You both guessed the same, try again!");
+    }
+});
