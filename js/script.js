@@ -6,10 +6,10 @@ const MAX_ITERATIONS = 10;
 let UserScore = 0;
 let ComputerScore = 0;
 
-function displayResult(result)
+function displayContent(selector, content)
 {
-    let element = document.querySelector("#result-display");
-    element.textContent = result;
+    let element = document.querySelector(selector);
+    element.textContent = content;
 }
 
 // Returns a random number between 0 and 2
@@ -71,12 +71,14 @@ container.addEventListener("click", (event) => {
     switch(result)
     {
         case 0:
-            displayResult("You have lost");
-            return;
+            displayContent("#result-display", "You have lost");
+            break;
         case 1:
-            displayResult("You have won");
-            return;
+            displayContent("#result-display", "You have won");
+            break;
         default:
-            displayResult("You both guessed the same, try again!");
+            displayContent("#result-display", "You both guessed the same, try again!");
     }
+    
+    displayContent("#score-display", UserScore.toString() + ":" + ComputerScore.toString());
 });
