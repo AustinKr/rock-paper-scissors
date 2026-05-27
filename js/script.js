@@ -9,7 +9,9 @@ let ComputerScore = 0;
 function displayContent(selector, content)
 {
     let element = document.querySelector(selector);
+    element.classList.remove("final-result-color");
     element.textContent = content;
+    return element;
 }
 
 // Returns a random number between 0 and 2
@@ -63,6 +65,20 @@ function parseTextInput(text)
     return -1;
 }
 
+function ResetGame()
+{
+    let finalResult = "The game was a stalemate";
+    if(UserScore > ComputerScore)
+        finalResult = "You have won the game!";
+    else if(ComputerScore > UserScore)
+        finalResult = "You have lost the game";
+    displayContent("#result-display", finalResult)
+        .classList.add("final-result-color");
+
+    UserScore = 0;
+    ComputerScore = 0;
+}
+
 // Entry point
 let container = document.querySelector(".buttons-container");
 container.addEventListener("click", (event) => {
@@ -81,4 +97,7 @@ container.addEventListener("click", (event) => {
     }
     
     displayContent("#score-display", UserScore.toString() + ":" + ComputerScore.toString());
+
+    if(ComputerScore + UserScore == ROUNDS_COUNT)
+        ResetGame();
 });
